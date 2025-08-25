@@ -1,0 +1,32 @@
+% Madeline Gyllenhoff
+% Mini Project 4
+
+% quicksort function
+% Input: InputList, SortedList
+%
+% Base case 
+quicksort([], []).
+
+% Recursive case
+quicksort([Pivot | Rest], SortedList) :-
+    partition(Pivot, Rest, Smaller, Larger), % Splits the list based on pivot
+    quicksort(Smaller, SortedSmaller), % Recursively sort smaller than pivot part of list
+    quicksort(Larger, SortedLarger), % Recursively sort greater than pivot part of list
+    append(SortedSmaller, [Pivot | SortedLarger], SortedList). % Recombine the lists
+
+
+% partition function
+% Input: Pivot, List, SmallerOrEqual, Larger
+%
+% Base case
+partition(_, [], [], []).
+
+% If Element is less than or equal to the pivot, put Element in Smaller list and recurse on Rest
+partition(Pivot, [Element | Rest], [Element | Smaller], Larger) :-
+    Element =< Pivot,
+    partition(Pivot, Rest, Smaller, Larger).
+
+% If Element is greater than the pivot, put Element in Larger list and recurse on Rest
+partition(Pivot, [Element | Rest], Smaller, [Element | Larger]) :-
+    Element > Pivot,
+    partition(Pivot, Rest, Smaller, Larger).

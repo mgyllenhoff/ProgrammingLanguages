@@ -1,0 +1,10 @@
+import java.util.function.Function; public class Test1 {
+    public Function<Integer, String> getTextOfWeekday = num -> {
+    String [] weeks = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"}; return (num > 0 && num <= weeks.length) ? weeks[num-1] : null;
+    };
+    public void test () {
+    System.out.println(getTextOfWeekday.apply(3));
+    }
+    public static void main (String args[]) {
+    Test1 t = new Test1(); t.test();
+    } }

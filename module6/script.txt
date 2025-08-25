@@ -1,0 +1,14 @@
+;; quicksort algorithm using Scheme (adapted from ChatGPT implementation)
+    (define (quicksort l)
+      ;; If the list is empty, return an empty list (base case)
+      (if (null? l)
+          '()
+          ;; Partition the list and sort recursively
+          (let* ((pivot (car l))  ;; Use the first element as the pivot
+                 (arr (cdr l))    ;; Seperate the rest of the list
+                 ;; 'left' contains elements <= pivot
+                 ;; 'right' contains elements > pivot
+                 (left (filter (lambda (x) (<= x pivot)) arr))
+                 (right (filter (lambda (x) (> x pivot)) arr)))
+            ;; Recursively sort both partitions and combine them with the pivot in between
+            (append (quicksort left) (list pivot) (quicksort right)))))

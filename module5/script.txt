@@ -1,0 +1,20 @@
+(* Quicksort algorithm in Meta Language (SML) *)
+(* Input: list to be sorted *)
+(* Output: sorted list *)
+
+(* Create the base case for recursion - if the list is empty return it*)
+fun quicksort2 [] = []
+(* Recursive call if the list is not empty - x is the pivot element, xs is the list *)
+  | quicksort2 (x::xs) =
+    let
+  (* Partition the list xs into two sublists - left will be values less than the pivot x and right will be values greater than or equal to the pivot x *)
+  (* List.partition is a function in the Standard ML Basis Library *)
+      val (left, right) = List.partition (fn y => y < x) xs
+    in
+  (* Recursively sort the left and right sublists and combines them - places the pivot x between the two sorted sublists *)
+      quicksort2 left @ [x] @ quicksort2 right
+    end
+
+(* Test case *)
+val test_list = [12,3,5,67,1,2,3,5,712,3,5,67,1,2,3,5,7];
+val sorted_list = quicksort2 test_list; 

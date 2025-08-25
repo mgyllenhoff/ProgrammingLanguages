@@ -1,0 +1,18 @@
+(* Theorem: For all natural numbers n, adding 0 to n is equal to n *)
+Theorem add_0 : forall n : nat, n + 0 = n.
+
+(* Begin proof *)
+Proof.
+
+  (* Introduces n *)
+  intros n.
+  (* Applies induction on n *)
+  induction n as [| n' IH].
+  
+  (* Base case (n = 0) *)
+  - simpl. reflexivity.
+  (* Inductive step (n = S n') *)
+  - simpl. rewrite IH. reflexivity.
+  
+(* End proof *)
+Qed.
